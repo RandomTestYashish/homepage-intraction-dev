@@ -121,3 +121,87 @@ export function TickerGuidelines() {
     </aside>
   `);
 }
+
+/**
+ * Build guidelines for Top Nav V2's banner, the card with its tooltip pointer that opens
+ * under the Postpaid tab: the card drawn at 0.84 scale with each slot outlined, then the
+ * specs and character limits. Sizes are NavNudge's own (sections.css); limits come from
+ * measuring the copy in Inter.
+ */
+export function NudgeGuidelines() {
+  const x = 150; // where the pointer sits in this drawing; on the page it follows the tab
+  const p = 7.617;
+  const outline =
+    `M${x + p} 12H311C326.085 12 333.627 12 338.313 16.687C343 21.373 343 28.915 343 44V74` +
+    `C343 89.085 343 96.627 338.313 101.313C333.627 106 326.085 106 311 106H32` +
+    `C16.915 106 9.373 106 4.687 101.313C0 96.627 0 89.085 0 74V44` +
+    `C0 28.915 0 21.373 4.687 16.687C9.373 12 16.915 12 32 12H${x - p}L${x} 0Z`;
+  return el(`
+    <aside class="guidelines guidelines--nudge" aria-label="Top Nav banner guidelines">
+      <p class="guidelines__eyebrow">Top Nav · V2</p>
+      <h2 class="guidelines__title">Banner and tooltip guidelines</h2>
+
+      <div class="guidelines__map" role="img" aria-label="Banner layout, 343 by 106, with its tooltip pointer">
+        <div class="nmap">
+          <svg class="nmap__shape" width="343" height="106" viewBox="0 0 343 106" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="nmap-fill" x1="14.66" y1="106" x2="348.94" y2="48.08" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D90C00" /><stop offset="1" stop-color="#FD6400" />
+              </linearGradient>
+            </defs>
+            <path d="${outline}" fill="url(#nmap-fill)" />
+          </svg>
+          <span class="nmap__band">Tooltip · 12</span>
+          <span class="nmap__box nmap__box--pointer" style="left: ${x - 8}px"></span>
+          <span class="nmap__box nmap__box--title">Title</span>
+          <span class="nmap__box nmap__box--text">Subtext</span>
+          <span class="nmap__box nmap__box--photo">Image<br />145×88</span>
+          <span class="nmap__box nmap__box--close">×</span>
+          <span class="nmap__pad"></span>
+        </div>
+        <p class="guidelines__dims"><span>343 w</span><span>106 h (94 card + 12 tooltip)</span></p>
+      </div>
+
+      <dl class="guidelines__list">
+        <div>
+          <dt>Banner</dt>
+          <dd>343 × 106 px in all, 16 px from each side of the screen: a 343 × 94 card with
+            radius 32 and the 12 px tooltip pointer on top. Fill red #D90C00 to orange #FD6400,
+            with a soft band of light drifting across every 6 s.</dd>
+        </div>
+        <div>
+          <dt>Tooltip pointer</dt>
+          <dd>Part of the banner: a triangle 15 × 12 px on the card’s top edge, its tip centred
+            under the tab it points to (Postpaid). Kept at least 40 px from either end, clear of
+            the rounded corners. The banner sits 14 px up over the tabs’ lower edge.</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd>Inter SemiBold 20/24, white, 1 line, 18 px from the left, 34 px from the top.<br />
+            <b>Max 18 characters.</b></dd>
+        </div>
+        <div>
+          <dt>Subtext</dt>
+          <dd>Inter Regular 16/19, #F6F6F6, 1 line, 18 px from the left.<br />
+            <b>Max 20 characters.</b></dd>
+        </div>
+        <div>
+          <dt>Image container</dt>
+          <dd>145 × 88 px at the card’s bottom right: 195 px from the left, 6 px below the
+            card’s top, flush with its bottom. Transparent PNG at @3x (435 × 264), bottom-right corner radius 20. Keep the
+            text clear of it: 10 px gap.</dd>
+        </div>
+        <div>
+          <dt>Close</dt>
+          <dd>20 × 20 px circle, black at 32%, white 10 px cross, 6 px from the right, 6 px below
+            the card’s top. Tap area 44 × 44 px.</dd>
+        </div>
+        <div>
+          <dt>Motion</dt>
+          <dd>After the stroke has gone round the tab (1 s), the banner grows out of its pointer
+            (0.6 s); every 5 s it swells to 103.5% and settles. Scrolling removes it.</dd>
+        </div>
+      </dl>
+    </aside>
+  `);
+}
