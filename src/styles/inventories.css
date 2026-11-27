@@ -484,7 +484,8 @@
 @media (min-width: 1100px) {
   .stage[data-variant="n1"] .guidelines--strip,
   .stage[data-variant="n2"] .guidelines--ticker,
-  .stage[data-variant="t2"] .guidelines--nudge {
+  .stage[data-variant="t2"] .guidelines--nudge,
+  .stage[data-variant="t1"] .guidelines--tag {
     display: block;
   }
 }
@@ -762,4 +763,106 @@
   height: 94px;
   border-radius: 32px 0 0 32px;
   background: rgba(255, 214, 0, 0.3);
+}
+
+/* Top Nav V1's tag: the Postpaid tile at 2× */
+.tagmap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 12px 24px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.tagmap__tab {
+  position: relative;
+  flex: none;
+  width: 128px;
+  height: 160px; /* 64 + 8 overhang at 2×, with room */
+}
+
+.tagmap__tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 32px;
+  background: var(--color-surface-subtle);
+}
+
+.tagmap__tile img {
+  width: 64px;
+  height: 64px;
+}
+
+.tagmap__tag {
+  position: absolute;
+  top: 104px;
+  left: 50%;
+  translate: -50% 0;
+  height: 40px;
+  padding: 0 16px;
+  overflow: hidden;
+  border-radius: 56px;
+  background: linear-gradient(to top, #000, #2d2b2b);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 40px;
+  white-space: nowrap;
+  color: #fff0b8;
+  outline: 1.5px dashed rgba(30, 90, 220, 0.7);
+  outline-offset: 3px;
+}
+
+/* The same band as the tag's, at 2× */
+.tagmap__tag::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 80px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.16) 30%, rgba(255, 255, 255, 0.5) 50%, rgba(255, 255, 255, 0.16) 70%, transparent);
+  transform: translateX(-92px) skewX(-16deg);
+  animation: tagmap-shine 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes tagmap-shine {
+  60%,
+  100% {
+    transform: translateX(144px) skewX(-16deg);
+  }
+}
+
+/* The tile's width: the widest the tag may be */
+.tagmap__max {
+  position: absolute;
+  top: 152px;
+  left: 0;
+  width: 128px;
+  border-top: 1.5px solid #ffb400;
+}
+
+.tagmap__notes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+  line-height: 14px;
+  color: #444e5a;
+}
+
+.tagmap__notes b {
+  display: block;
+  color: #111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagmap__tag::after {
+    animation: none;
+  }
 }

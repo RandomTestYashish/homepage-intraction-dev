@@ -1,4 +1,4 @@
-import { el } from "../lib/dom.js";
+import { asset, el } from "../lib/dom.js";
 
 /**
  * Build guidelines for New inventories V1, the Top Strip, shown on the right of the phone
@@ -200,6 +200,65 @@ export function NudgeGuidelines() {
           <dt>Motion</dt>
           <dd>After the stroke has gone round the tab (1 s), the banner grows out of its pointer
             (0.6 s); every 5 s it swells to 103.5% and settles. Scrolling removes it.</dd>
+        </div>
+      </dl>
+    </aside>
+  `);
+}
+
+/**
+ * Build guidelines for Top Nav V1's "Unlimited" tag on the Postpaid tile: the tile drawn
+ * at 2× with the tag and its shimmer running, then the specs, shimmer timing and the
+ * character limit. Sizes are the tag's own (sections.css); the limit comes from measuring
+ * the copy in Inter.
+ */
+export function TagGuidelines() {
+  return el(`
+    <aside class="guidelines guidelines--tag" aria-label="Top Nav tag guidelines">
+      <p class="guidelines__eyebrow">Top Nav · V1</p>
+      <h2 class="guidelines__title">Unlimited tag guidelines</h2>
+
+      <div class="guidelines__map" role="img" aria-label="The Postpaid tile at twice its size, with its tag and shimmer">
+        <div class="tagmap">
+          <div class="tagmap__tab">
+            <span class="tagmap__tile"><img src="${asset("tab-postpaid.svg")}" alt="" width="32" height="32" /></span>
+            <span class="tagmap__tag">Unlimited</span>
+            <span class="tagmap__max" title="Max tag width: the tile's 64px"></span>
+          </div>
+          <ul class="tagmap__notes">
+            <li><b>Tile</b> 64 × 64</li>
+            <li><b>Tag</b> h 20 · max w 64</li>
+            <li><b>Overhang</b> 8 below the tile</li>
+            <li><b>Padding</b> 8 left · 8 right</li>
+          </ul>
+        </div>
+      </div>
+
+      <dl class="guidelines__list">
+        <div>
+          <dt>Tag</dt>
+          <dd>20 px high, radius 28 (pill), black gradient #2D2B2B → #000 from top to bottom.
+            Centred on the tile, 52 px from its top, so its lower 8 px hangs below the tile’s
+            edge. 8 px padding left and right; width follows the word, never wider than the
+            64 px tile.</dd>
+        </div>
+        <div>
+          <dt>Title</dt>
+          <dd>Inter Bold 10/20, cream #FFF0B8, 1 line, centred.<br />
+            <b>Max 9 characters</b> (48 px of text inside the 64 px tile). “Unlimited” is 9
+            characters, 47 px. Wide letters (W, M, capitals) take more room: keep those words to 7.</dd>
+        </div>
+        <div>
+          <dt>Shimmer</dt>
+          <dd>A slanted band of light, 40 px wide, tilted −16°, white at 16% → 50% → 16% with soft
+            transparent edges, clipped to the tag.</dd>
+        </div>
+        <div>
+          <dt>Shimmer timing</dt>
+          <dd>Loops every <b>2.8 s</b>: the band sweeps left to right in 1.7 s (60% of the loop),
+            from 46 px before the tag to 72 px past its start, easing in and out
+            (cubic-bezier 0.45, 0, 0.55, 1), then rests 1.1 s before the next pass.
+            Off for reduced motion.</dd>
         </div>
       </dl>
     </aside>
