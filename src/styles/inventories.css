@@ -625,6 +625,7 @@
   inset: 0 36px 0 0;
   overflow: hidden;
   isolation: isolate;
+  background: #fff; /* the colour is screened over black text on white, as on the tape */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 48px), transparent);
   mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 48px), transparent);
 }
@@ -685,6 +686,7 @@
 
 .tmap__ruler span {
   min-width: 0;
+  white-space: nowrap;
   padding-top: 4px;
   border-top: 2px solid rgba(255, 255, 255, 0.25);
   margin-right: 1px;

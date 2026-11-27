@@ -84,8 +84,8 @@ export function TickerGuidelines() {
         <div class="tmap__ruler" aria-hidden="true">
           <span style="flex: 80">Fade 80</span>
           <span style="flex: 211" class="is-clear">Fully visible 211</span>
-          <span style="flex: 48">Fade 48</span>
-          <span style="flex: 36" class="is-arrow">Arrow 36</span>
+          <span style="flex: 48">48</span>
+          <span style="flex: 36" class="is-arrow">→ 36</span>
         </div>
         <p class="guidelines__dims"><span>375 w</span><span>34 h</span></p>
       </div>
