@@ -20,6 +20,7 @@ import { PrepaidPage } from "./components/PrepaidPage.js";
 import { ProductShowcase } from "./components/ProductShowcase.js";
 import { StatusBar } from "./components/StatusBar.js";
 import { TickerTape, TopStrip, TopStripPage } from "./components/TopStripPage.js";
+import { StripGuidelines } from "./components/Guidelines.js";
 import { VariantSwitch } from "./components/VariantSwitch.js";
 
 const BUY_PRODUCTS = [
@@ -274,6 +275,7 @@ export function App() {
   let navAway = false;
   function setVariant(variant) {
     screen.dataset.variant = variant;
+    stage.dataset.variant = variant; // the guidelines beside the phone follow it
     // V5's top nav (the folder-tab shape) is also the New inventories'. It spaces the
     // category tabs differently and starts the page a little higher.
     const folderNav = variant === "5" || variant.startsWith("n");
@@ -356,7 +358,7 @@ export function App() {
     setVariant(screen.dataset.variant);
     animate(refresh.querySelector("svg"), { rotate: [0, 360] }, transition("refreshSpin"));
   });
-  stage.append(refresh);
+  stage.append(refresh, StripGuidelines()); // New inventories V1 only (inventories.css)
 
   revealOnScroll(page);
   enablePressFeedback(screen);

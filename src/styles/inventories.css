@@ -461,3 +461,147 @@
   width: 68px;
   height: 68px;
 }
+
+/* ---------- Top Strip guidelines (desktop preview, right of the phone) ---------- */
+.guidelines {
+  display: none;
+  position: absolute;
+  top: 72px; /* under the Refresh button */
+  right: 20px;
+  width: 320px;
+  max-height: calc(100% - 92px);
+  overflow-y: auto;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 17px;
+}
+
+/* Only beside the phone when there is room for it, so it never covers the screen */
+@media (min-width: 1100px) {
+  .stage[data-variant="n1"] .guidelines {
+    display: block;
+  }
+}
+
+.is-mobile .guidelines {
+  display: none !important;
+}
+
+.guidelines__eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.guidelines__title {
+  margin: 2px 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* The banner drawn at 0.768 scale: 375 × 210 → 288 × 161 */
+.guidelines__map {
+  margin-bottom: 14px;
+}
+
+.gmap {
+  position: relative;
+  width: 375px;
+  height: 210px;
+  margin-bottom: calc(161.28px - 210px);
+  overflow: hidden;
+  border-radius: 6px;
+  background: linear-gradient(169.15deg, #d40000, #d93f02);
+  transform: scale(0.768);
+  transform-origin: 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 13px;
+  color: #fff;
+}
+
+.gmap__zone {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.28) 0 6px, rgba(0, 0, 0, 0.16) 6px 12px);
+}
+
+.gmap__zone--status {
+  top: 0;
+  height: 44px;
+}
+
+.gmap__zone--sheet {
+  top: 150px;
+  height: 60px;
+  border-radius: 16px 16px 0 0;
+  background: rgba(255, 255, 255, 0.88);
+  color: #8a1b1b;
+}
+
+.gmap__box {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  border: 1.5px dashed rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.gmap__box--logo { top: 57px; left: 16px; width: 80px; height: 39px; }
+.gmap__box--note { top: 105px; left: 16px; width: 104px; height: 32px; }
+.gmap__box--img { top: 44px; left: 123px; width: 110px; height: 125px; z-index: 1; background: rgba(0, 0, 0, 0.18); }
+.gmap__box--title { top: 61px; left: 221px; width: 138px; height: 22px; z-index: 2; }
+.gmap__box--cta { top: 96px; left: 259px; width: 101px; height: 36px; z-index: 2; border-style: solid; border-radius: 11px; background: #000; }
+
+/* 16px side padding */
+.gmap__pad {
+  position: absolute;
+  top: 44px;
+  width: 16px;
+  height: 106px;
+  background: rgba(255, 214, 0, 0.35);
+}
+
+.gmap__pad--l { left: 0; }
+.gmap__pad--r { right: 0; }
+
+.guidelines__dims {
+  display: flex;
+  justify-content: space-between;
+  width: 288px;
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.guidelines__list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.guidelines__list dt {
+  font-weight: 700;
+  color: #fff;
+}
+
+.guidelines__list dd {
+  margin: 2px 0 0;
+}
+
+.guidelines__list b {
+  color: #ffd24d;
+}
