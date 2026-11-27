@@ -8,7 +8,7 @@ import { el } from "../lib/dom.js";
  */
 export function StripGuidelines() {
   return el(`
-    <aside class="guidelines" aria-label="Top Strip guidelines">
+    <aside class="guidelines guidelines--strip" aria-label="Top Strip guidelines">
       <p class="guidelines__eyebrow">New inventories · V1</p>
       <h2 class="guidelines__title">Top banner guidelines</h2>
 
@@ -56,6 +56,66 @@ export function StripGuidelines() {
         <div>
           <dt>Logo</dt>
           <dd>80 × 39 px slot, 16 px from the left, 13 px below the status bar.</dd>
+        </div>
+      </dl>
+    </aside>
+  `);
+}
+
+/**
+ * Build guidelines for New inventories V2, the Ticket tape: the strip at 0.768 scale with
+ * its text running, a ruler of its zones under it, then the specs and character limits.
+ * Sizes are the tape's own (inventories.css); limits come from measuring the copy in Inter.
+ */
+export function TickerGuidelines() {
+  const item = `<span><b>Zakir Khan Live</b> • Airtel postpaid the advantage club • </span>`;
+  return el(`
+    <aside class="guidelines guidelines--ticker" aria-label="Ticket tape guidelines">
+      <p class="guidelines__eyebrow">New inventories · V2</p>
+      <h2 class="guidelines__title">Ticker strip guidelines</h2>
+
+      <div class="guidelines__map" role="img" aria-label="Ticker strip layout, 375 by 34">
+        <div class="tmap">
+          <div class="tmap__view"><div class="tmap__track">${item.repeat(4)}</div></div>
+          <span class="tmap__fade tmap__fade--l"></span>
+          <span class="tmap__fade tmap__fade--r"></span>
+          <span class="tmap__arrow">→</span>
+        </div>
+        <div class="tmap__ruler" aria-hidden="true">
+          <span style="flex: 80">Fade 80</span>
+          <span style="flex: 211" class="is-clear">Fully visible 211</span>
+          <span style="flex: 48">Fade 48</span>
+          <span style="flex: 36" class="is-arrow">Arrow 36</span>
+        </div>
+        <p class="guidelines__dims"><span>375 w</span><span>34 h</span></p>
+      </div>
+
+      <dl class="guidelines__list">
+        <div>
+          <dt>Strip</dt>
+          <dd>375 × 34 px, white, under the header; it sticks to the top once the header has
+            gone. Text area 339 px wide, stopping short of the arrow.</dd>
+        </div>
+        <div>
+          <dt>Text</dt>
+          <dd>Inter Medium 14/22, lead phrase Bold, coloured red #D40000 to gold #F4B60B across
+            the screen. Fades out over 80 px on the left and 48 px on the right; about 211 px
+            (~30 characters) is fully visible at once.</dd>
+        </div>
+        <div>
+          <dt>Character limit</dt>
+          <dd><b>Bold lead: max 20 characters.</b><br /><b>Whole message: max 60 characters</b>,
+            counting the “ • ” separators. Today’s is 55.</dd>
+        </div>
+        <div>
+          <dt>Animation</dt>
+          <dd>Runs right to left in a loop, about 40 px a second: one pass of the message takes
+            ~9 s. Stops for reduced motion.</dd>
+        </div>
+        <div>
+          <dt>Right arrow</dt>
+          <dd>Icon 20 × 20 px in a 28 px wide button, the strip’s full 34 px high, 8 px from the
+            right edge. Tap area 46 × 46 px.</dd>
         </div>
       </dl>
     </aside>

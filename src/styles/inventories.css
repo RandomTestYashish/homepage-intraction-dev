@@ -482,7 +482,8 @@
 
 /* Only beside the phone when there is room for it, so it never covers the screen */
 @media (min-width: 1100px) {
-  .stage[data-variant="n1"] .guidelines {
+  .stage[data-variant="n1"] .guidelines--strip,
+  .stage[data-variant="n2"] .guidelines--ticker {
     display: block;
   }
 }
@@ -604,4 +605,102 @@
 
 .guidelines__list b {
   color: #ffd24d;
+}
+
+/* V2's tape at 0.768 scale: 375 × 34 → 288 × 26 */
+.tmap {
+  position: relative;
+  width: 375px;
+  height: 34px;
+  margin-bottom: calc(26.11px - 34px);
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  transform: scale(0.768);
+  transform-origin: 0 0;
+}
+
+.tmap__view {
+  position: absolute;
+  inset: 0 36px 0 0;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 80px, #000 calc(100% - 48px), transparent);
+}
+
+.tmap__view::after {
+  content: "";
+  position: absolute;
+  inset: 2px -36px 2px 0;
+  background: linear-gradient(to right, #d40000 19.7%, #f4b60b 115.7%);
+  mix-blend-mode: screen;
+}
+
+.tmap__track {
+  display: flex;
+  width: max-content;
+  padding-top: 5.7px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  white-space: pre;
+  color: #000;
+  animation: ticker-run 18s linear infinite;
+}
+
+/* The fades and the arrow's slot, outlined */
+.tmap__fade {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border: 1.5px dashed rgba(30, 90, 220, 0.7);
+}
+
+.tmap__fade--l { left: 0; width: 80px; }
+.tmap__fade--r { left: 291px; width: 48px; }
+
+.tmap__arrow {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 100%;
+  border: 1.5px dashed rgba(30, 90, 220, 0.7);
+  font-size: 18px;
+  color: #000;
+}
+
+.tmap__ruler {
+  display: flex;
+  width: 288px;
+  margin-top: 6px;
+  font-size: 9.5px;
+  line-height: 12px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tmap__ruler span {
+  min-width: 0;
+  padding-top: 4px;
+  border-top: 2px solid rgba(255, 255, 255, 0.25);
+  margin-right: 1px;
+}
+
+.tmap__ruler .is-clear {
+  border-top-color: #ffd24d;
+  color: #ffd24d;
+}
+
+.tmap__ruler .is-arrow {
+  margin-right: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmap__track {
+    animation: none;
+  }
 }
