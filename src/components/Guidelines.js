@@ -1,4 +1,5 @@
 import { asset, el } from "../lib/dom.js";
+import { loadLottie } from "../lib/lottie.js";
 
 /**
  * Build guidelines for New inventories V1, the Top Strip, shown on the right of the phone
@@ -331,4 +332,91 @@ export function TagSwapGuidelines() {
       </dl>
     </aside>
   `);
+}
+
+/**
+ * Build guidelines for Top Nav V3, the Smart Icon: the first slot in the tab row, which
+ * plays a Lottie JSON (or shows an image). The slot drawn at 2× with the real animation in
+ * it, then where it may be used, what a tap does, and the limits the file must keep to.
+ * Sizes are the slot's own (inventories.css); the limits are set from today's file
+ * (100 × 100, 60 fps, 5 s, 10 layers, 6 embedded PNGs, 69 KB) with a little headroom.
+ */
+export function SmartIconGuidelines() {
+  const root = el(`
+    <aside class="guidelines guidelines--smart" aria-label="Top Nav V3 Smart Icon guidelines">
+      <p class="guidelines__eyebrow">Top Nav · V3</p>
+      <h2 class="guidelines__title">Smart Icon guidelines</h2>
+
+      <div class="guidelines__map" role="img" aria-label="The Smart Icon slot at twice its size, playing its animation">
+        <div class="tagmap">
+          <div class="smap">
+            <img class="smap__glow" src="${asset("inv3-glow.svg")}" alt="" />
+            <span class="smap__art"></span>
+            <span class="smap__slot"></span>
+          </div>
+          <ul class="tagmap__notes">
+            <li><b>Slot</b> 56 × 63</li>
+            <li><b>Canvas</b> 100 × 100 JSON, shown at 68</li>
+            <li><b>Artwork</b> inner 80 × 80</li>
+            <li><b>Position</b> first in the tab row</li>
+          </ul>
+        </div>
+      </div>
+
+      <dl class="guidelines__list">
+        <div>
+          <dt>Use only for</dt>
+          <dd><b>Special offers and special campaigns.</b> It is not a permanent tab: it appears
+            for the length of a campaign and is removed when it ends. One at a time.</dd>
+        </div>
+        <div>
+          <dt>On tap</dt>
+          <dd>Works like any top nav tab: the icon becomes the selected tab and the page under the
+            tab row changes to the campaign’s landing page. The header and tab row stay put;
+            tapping another tab brings its page back.</dd>
+        </div>
+        <div>
+          <dt>Format</dt>
+          <dd><b>Lottie JSON</b>, or a <b>static image</b> (PNG or WebP, transparent, 168 × 168 at
+            @3x, max 30 KB) when there is no animation.</dd>
+        </div>
+        <div>
+          <dt>Slot and canvas</dt>
+          <dd>The slot is 56 px wide, first in the tab row, centred on its height. The JSON canvas
+            is 100 × 100, drawn at 68 × 68 behind a soft glow; keep the artwork in the centre
+            80 × 80 so it stays inside the slot. On scroll it shrinks with the row to 58%.</dd>
+        </div>
+        <div>
+          <dt>JSON limits (keep it light)</dt>
+          <dd>
+            <b>File size: max 100 KB</b>, aim for 70 KB or less.<br />
+            <b>Length: max 5 s</b> per loop; it loops while on screen and pauses off it.<br />
+            <b>Frame rate: 30 fps</b> preferred, 60 at most.<br />
+            <b>Layers: max 12.</b> Shape layers first; no expressions, effects, blurs, masks
+            or 3D layers.<br />
+            <b>Embedded images: max 6</b>, each max 200 × 200 px and 10 KB, inside the file
+            (no external links).<br />
+            <b>Text:</b> outlined to shapes, max 2 short lines (about 12 characters each).
+          </dd>
+        </div>
+        <div>
+          <dt>Reduced motion</dt>
+          <dd>Mark one frame where the offer is fully readable; it holds on that frame instead of
+            looping (today’s: frame 210).</dd>
+        </div>
+      </dl>
+    </aside>
+  `);
+
+  // The player and the file load only once the panel is on screen (it is hidden in other versions).
+  const art = root.querySelector(".smap__art");
+  let anim = null;
+  new IntersectionObserver(async ([entry]) => {
+    if (entry.isIntersecting && !anim) {
+      const lottie = await loadLottie();
+      anim ??= lottie.loadAnimation({ container: art, renderer: "svg", loop: true, autoplay: true, path: asset("inv3-refer-save.json") });
+    }
+    if (anim) entry.isIntersecting ? anim.play() : anim.pause();
+  }).observe(art);
+  return root;
 }
