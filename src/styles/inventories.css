@@ -485,7 +485,8 @@
   .stage[data-variant="n1"] .guidelines--strip,
   .stage[data-variant="n2"] .guidelines--ticker,
   .stage[data-variant="t2"] .guidelines--nudge,
-  .stage[data-variant="t1"] .guidelines--tag {
+  .stage[data-variant="t1"] .guidelines--tag,
+  .stage[data-variant="t4"] .guidelines--tagswap {
     display: block;
   }
 }
@@ -864,5 +865,54 @@
 @media (prefers-reduced-motion: reduce) {
   .tagmap__tag::after {
     animation: none;
+  }
+}
+
+/* Top Nav V4: the two words share one place and slide, as tag-slide-a/b do, at 2× */
+.tagmap__words {
+  display: grid;
+}
+
+.tagmap__words span {
+  grid-area: 1 / 1;
+  animation: tagmap-slide-a 6s infinite;
+}
+
+.tagmap__words span + span {
+  animation-name: tagmap-slide-b;
+}
+
+@keyframes tagmap-slide-a {
+  0%, 42% { transform: translateY(0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  50% { transform: translateY(-40px); animation-timing-function: step-end; }
+  50.01%, 92% { transform: translateY(40px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes tagmap-slide-b {
+  0%, 42% { transform: translateY(40px); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  50%, 92% { transform: translateY(0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  100% { transform: translateY(-40px); }
+}
+
+/* V4's fainter glint, at 2× */
+.tagmap__tag--swap::after {
+  width: 96px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.16) 50%, transparent);
+  transform: translateX(-112px) skewX(-16deg);
+  animation: tagmap-glint 3s cubic-bezier(0.45, 0, 0.55, 1) 0.7s infinite backwards;
+}
+
+@keyframes tagmap-glint {
+  0% { transform: translateX(-112px) skewX(-16deg); }
+  42%, 100% { transform: translateX(144px) skewX(-16deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tagmap__words span {
+    animation: none;
+  }
+  .tagmap__words span + span {
+    opacity: 0;
   }
 }

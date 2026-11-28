@@ -20,7 +20,7 @@ import { PrepaidPage } from "./components/PrepaidPage.js";
 import { ProductShowcase } from "./components/ProductShowcase.js";
 import { StatusBar } from "./components/StatusBar.js";
 import { TickerTape, TopStrip, TopStripPage } from "./components/TopStripPage.js";
-import { NudgeGuidelines, StripGuidelines, TagGuidelines, TickerGuidelines } from "./components/Guidelines.js";
+import { NudgeGuidelines, StripGuidelines, TagGuidelines, TagSwapGuidelines, TickerGuidelines } from "./components/Guidelines.js";
 import { VariantSwitch } from "./components/VariantSwitch.js";
 
 const BUY_PRODUCTS = [
@@ -358,7 +358,7 @@ export function App() {
     setVariant(screen.dataset.variant);
     animate(refresh.querySelector("svg"), { rotate: [0, 360] }, transition("refreshSpin"));
   });
-  stage.append(refresh, StripGuidelines(), TickerGuidelines(), NudgeGuidelines(), TagGuidelines()); // New inventories V1, V2, Top Nav V1, V2 (inventories.css)
+  stage.append(refresh, StripGuidelines(), TickerGuidelines(), NudgeGuidelines(), TagGuidelines(), TagSwapGuidelines()); // New inventories V1, V2, Top Nav V1, V2, V4 (inventories.css)
 
   revealOnScroll(page);
   enablePressFeedback(screen);

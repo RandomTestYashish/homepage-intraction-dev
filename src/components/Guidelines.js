@@ -264,3 +264,71 @@ export function TagGuidelines() {
     </aside>
   `);
 }
+
+/**
+ * Build guidelines for Top Nav V4's tag, whose word swaps between "Unlimited" and "Data":
+ * the tile at 2× with both words sliding and the fainter glint, then the specs, the
+ * character limit for each word and the timing. Sizes and timing are the tag's own
+ * (sections.css); the limits come from measuring the copy in Inter.
+ */
+export function TagSwapGuidelines() {
+  return el(`
+    <aside class="guidelines guidelines--tagswap" aria-label="Top Nav V4 tag guidelines">
+      <p class="guidelines__eyebrow">Top Nav · V4</p>
+      <h2 class="guidelines__title">Unlimited · Data tag guidelines</h2>
+
+      <div class="guidelines__map" role="img" aria-label="The Postpaid tile at twice its size, its tag swapping between two words">
+        <div class="tagmap">
+          <div class="tagmap__tab">
+            <span class="tagmap__tile"><img src="${asset("tab-postpaid.svg")}" alt="" width="32" height="32" /></span>
+            <span class="tagmap__tag tagmap__tag--swap"><span class="tagmap__words"><span>Unlimited</span><span>Data</span></span></span>
+            <span class="tagmap__max"></span>
+          </div>
+          <ul class="tagmap__notes">
+            <li><b>Word 1</b> Unlimited · max 9</li>
+            <li><b>Word 2</b> Data · max 9</li>
+            <li><b>Tag</b> h 20 · max w 64</li>
+            <li><b>Loop</b> 6 s</li>
+          </ul>
+        </div>
+      </div>
+
+      <dl class="guidelines__list">
+        <div>
+          <dt>Tag</dt>
+          <dd>Same tag as V1: 20 px high, pill (radius 28), black gradient #2D2B2B → #000,
+            centred on the tile with 8 px hanging below it, 8 px padding left and right.
+            Its width is set by the longer of the two words, never wider than the 64 px tile.</dd>
+        </div>
+        <div>
+          <dt>Word 1 (first shown)</dt>
+          <dd>Inter Bold 10/20, cream #FFF0B8, 1 line, centred.<br />
+            <b>Max 9 characters</b>. “Unlimited” is 9 characters, 47 px.</dd>
+        </div>
+        <div>
+          <dt>Word 2 (swapped in)</dt>
+          <dd>Same type and colour.<br /><b>Max 9 characters</b>. “Data” is 4. Wide letters
+            (W, M, capitals) take more room: keep those words to 7. Keep the two words close in
+            length, or the shorter one floats in a tag sized for the longer.</dd>
+        </div>
+        <div>
+          <dt>Word swap</dt>
+          <dd>Loops every <b>6 s</b>. Each word rests <b>2.5 s</b>, then slides up and out as the
+            other slides up in from below, in <b>0.5 s</b> (cubic-bezier 0.65, 0, 0.35, 1). The
+            tag clips them, so each moves 20 px, its own height.</dd>
+        </div>
+        <div>
+          <dt>Shimmer</dt>
+          <dd>Fainter than V1’s: a band 48 px wide, tilted −16°, white at 16% at its centre fading
+            to clear at both edges, clipped to the tag.</dd>
+        </div>
+        <div>
+          <dt>Shimmer timing</dt>
+          <dd>Loops every <b>3 s</b>, half the swap, so it crosses each word once, in the middle of
+            its rest and never during a slide: starts 0.7 s in, sweeps in <b>1.26 s</b> (from 56 px
+            before the tag to 72 px past its start), then rests 1.74 s. Off for reduced motion.</dd>
+        </div>
+      </dl>
+    </aside>
+  `);
+}
