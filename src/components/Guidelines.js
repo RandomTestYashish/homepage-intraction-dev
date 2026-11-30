@@ -3,9 +3,8 @@ import { loadLottie } from "../lib/lottie.js";
 
 /**
  * Build guidelines for New inventories V1, the Top Strip, shown on the right of the phone
- * on desktop. A 375 × 210 map of the banner, with each slot drawn where it sits, then the
- * specs and character limits. Positions are the strip's own (inventories.css), measured
- * from the top of the screen; character limits come from measuring the copy in Inter.
+ * on desktop. The layout is free: only the title, note and CTA sizes are fixed (the
+ * strip's own, inventories.css), so they are drawn at true size. Events and launches only.
  */
 export function StripGuidelines() {
   return el(`
@@ -13,50 +12,36 @@ export function StripGuidelines() {
       <p class="guidelines__eyebrow">New inventories · V1</p>
       <h2 class="guidelines__title">Top banner guidelines</h2>
 
-      <div class="guidelines__map" role="img" aria-label="Banner layout, 375 by 210">
-        <div class="gmap">
-          <span class="gmap__zone gmap__zone--status">Status bar · 44</span>
-          <span class="gmap__zone gmap__zone--sheet">Under the sheet · 60 · art only</span>
-          <span class="gmap__box gmap__box--logo">Logo<br />80×39</span>
-          <span class="gmap__box gmap__box--note">Note</span>
-          <span class="gmap__box gmap__box--img">Image<br />110×125</span>
-          <span class="gmap__box gmap__box--title">Title</span>
-          <span class="gmap__box gmap__box--cta">CTA 101×36</span>
-          <span class="gmap__pad gmap__pad--l"></span>
-          <span class="gmap__pad gmap__pad--r"></span>
+      <div class="guidelines__map" role="img" aria-label="The title, note and CTA at their fixed sizes">
+        <div class="fmap">
+          <span class="fmap__title">Zakir Khan Live</span><span class="fmap__size">Title · 18/22</span>
+          <span class="fmap__note">Exclusive Show.<br />Limited seats.</span><span class="fmap__size">Note · 12/16</span>
+          <span class="fmap__cta">Know More</span><span class="fmap__size">CTA · 101 × 36</span>
         </div>
-        <p class="guidelines__dims"><span>375 w</span><span>210 h</span></p>
       </div>
 
       <dl class="guidelines__list">
         <div>
-          <dt>Banner</dt>
-          <dd>375 × 210 px, full width from the top of the screen (export @3x: 1125 × 630).
-            Top 44 px sits behind the status bar and the bottom 60 px under the white sheet:
-            keep both to background art only. Copy and CTA stay in the 106 px band between.
-            16 px side padding.</dd>
+          <dt>Use only for</dt>
+          <dd><b>Events and launches.</b> The banner and its background appear only for an event
+            or a launch, with artwork made for it.</dd>
+        </div>
+        <div>
+          <dt>Layout</dt>
+          <dd><b>Not fixed.</b> Arrange the content to suit each event or launch. Only the three
+            sizes below stay the same.</dd>
         </div>
         <div>
           <dt>Title</dt>
-          <dd>Inter Black Italic 18/22, white, 1 line.<br /><b>Max 15 characters</b> (138 px slot).</dd>
+          <dd>Font size <b>18 px</b>, line height 22 px. Inter Black Italic.</dd>
         </div>
         <div>
           <dt>Note</dt>
-          <dd>Inter Medium 12/16, white, 2 lines.<br /><b>Max 16 characters a line, 32 in all.</b></dd>
+          <dd>Font size <b>12 px</b>, line height 16 px. Inter Medium.</dd>
         </div>
         <div>
           <dt>CTA</dt>
-          <dd>101 × 36 px, radius 11, black fill, label Inter Medium 12.5/14 white.
-            Padding 11 px top and bottom, 16 px left and right.<br /><b>Max 10 characters.</b></dd>
-        </div>
-        <div>
-          <dt>Image container</dt>
-          <dd>110 × 125 px, 123 px from the left, top at the status bar's edge. Transparent PNG,
-            subject bottom-aligned; its lower 19 px tucks under the sheet.</dd>
-        </div>
-        <div>
-          <dt>Logo</dt>
-          <dd>80 × 39 px slot, 16 px from the left, 13 px below the status bar.</dd>
+          <dd><b>101 × 36 px</b>, radius 11. Label 12.5 px, line height 14 px, Inter Medium.</dd>
         </div>
       </dl>
     </aside>
