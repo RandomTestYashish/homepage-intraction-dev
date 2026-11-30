@@ -560,6 +560,34 @@
   white-space: nowrap;
 }
 
+/* V1's banner canvas at 0.768 scale: 375 × 210 → 288 × 161 */
+.cmap {
+  position: relative;
+  width: 375px;
+  height: 210px;
+  margin-bottom: calc(161.28px - 210px);
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(169.15deg, #d40000, #d93f02);
+  transform: scale(0.768);
+  transform-origin: 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.cmap span {
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+}
+
+.cmap .cmap__status { top: 0; height: 44px; border: 1.5px dashed rgba(255, 255, 255, 0.8); background: rgba(0, 0, 0, 0.22); }
+.cmap .cmap__art { top: 44px; height: 92px; }
+.cmap .cmap__sheet { top: 150px; height: 60px; border-radius: 16px 16px 0 0; background: #fff; box-shadow: 0 -11px 7px rgba(0, 0, 0, 0.25); color: #b00000; }
+
 .guidelines__dims {
   display: flex;
   justify-content: space-between;

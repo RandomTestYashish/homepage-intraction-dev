@@ -3,8 +3,9 @@ import { loadLottie } from "../lib/lottie.js";
 
 /**
  * Build guidelines for New inventories V1, the Top Strip, shown on the right of the phone
- * on desktop. The layout is free: only the title, note and CTA sizes are fixed (the
- * strip's own, inventories.css), so they are drawn at true size. Events and launches only.
+ * on desktop. The layout is free: only the canvas and the title, note and CTA sizes are
+ * fixed (the strip's own, inventories.css). The three are drawn at true size, the canvas
+ * at 0.768 scale with the parts the app covers. Events and launches only.
  */
 export function StripGuidelines() {
   return el(`
@@ -20,6 +21,15 @@ export function StripGuidelines() {
         </div>
       </div>
 
+      <div class="guidelines__map" role="img" aria-label="Banner canvas, 375 by 210">
+        <div class="cmap">
+          <span class="cmap__status">Behind the status bar · 44</span>
+          <span class="cmap__art">Visible area · 106</span>
+          <span class="cmap__sheet">Under the bottom sheet · 60</span>
+        </div>
+        <p class="guidelines__dims"><span>375 w</span><span>210 h</span></p>
+      </div>
+
       <dl class="guidelines__list">
         <div>
           <dt>Use only for</dt>
@@ -28,8 +38,8 @@ export function StripGuidelines() {
         </div>
         <div>
           <dt>Layout</dt>
-          <dd><b>Not fixed.</b> Arrange the content to suit each event or launch. Only the three
-            sizes below stay the same.</dd>
+          <dd><b>Not fixed.</b> Arrange the content to suit each event or launch. Only the sizes
+            below stay the same.</dd>
         </div>
         <div>
           <dt>Title</dt>
@@ -42,6 +52,26 @@ export function StripGuidelines() {
         <div>
           <dt>CTA</dt>
           <dd><b>101 × 36 px</b>, radius 11. Label 12.5 px, line height 14 px, Inter Medium.</dd>
+        </div>
+        <div>
+          <dt>Banner canvas</dt>
+          <dd><b>375 × 210 px</b>, full width from the top of the screen: 44 px behind the status
+            bar, 106 px visible, 60 px under the sheet. Export at @3x: 1125 × 630.</dd>
+        </div>
+        <div>
+          <dt>Behind the status bar</dt>
+          <dd><b>Top 44 px, background art only.</b> The status bar turns clear with white icons.
+            No text, logo or CTA here.</dd>
+        </div>
+        <div>
+          <dt>Under the bottom sheet</dt>
+          <dd><b>Bottom 60 px, background art only.</b> The white sheet with rounded top corners
+            covers it; continue the background under it.</dd>
+        </div>
+        <div>
+          <dt>Black gradient</dt>
+          <dd><b>Black 25%, Y −11 px, blur 7 px.</b> The sheet’s shadow, fading up over about 18 px
+            of the banner. Drawn by the app, not in the artwork.</dd>
         </div>
       </dl>
     </aside>
